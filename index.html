@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitrubisPro - Calculadora de Construcción</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              construction: {
+                100: '#FFF8E1',
+                300: '#FFECB3',
+                500: '#FFC107', // Amber/Construction Yellow
+                700: '#FFA000',
+                900: '#FF6F00',
+              },
+              slate: {
+                750: '#2D3748',
+                850: '#1E293B',
+                900: '#0F172A',
+                950: '#020617',
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out',
+              'fade-in-down': 'fadeInDown 0.8s ease-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              fadeInDown: {
+                '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @media print {
+        body {
+          background-color: white !important;
+          color: black !important;
+        }
+        #root {
+          background-color: white !important;
+        }
+        /* Clean up Result Card for Print */
+        #printable-area {
+          background-color: white !important;
+          border: 1px solid #ddd !important;
+          box-shadow: none !important;
+          color: black !important;
+          padding: 0 !important;
+        }
+        #printable-area * {
+          color: black !important;
+          border-color: #ddd !important;
+        }
+        /* Force specific backgrounds to print if needed */
+        .print-force-bg {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        /* Hide buttons inside the printable area */
+        .no-print-button {
+          display: none !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-950 text-slate-100 selection:bg-construction-500 selection:text-slate-900">
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "VitrubisPro",
+  "description": "Una calculadora profesional de materiales de construcción asistida por IA para obras civiles, concreto, mampostería y acabados.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
